@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shortlist-b2a"
+version = "1.0.0"
+description = "Shortlist AI — Professional B2A (Business-to-Agent) Website Readiness Auditor"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32.0",
+    "beautifulsoup4>=4.12.0",
+    "rich>=13.7.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "jinja2>=3.1.4",
+    "python-dotenv>=1.0.1",
+    "openai>=1.50.0",
+]
+
+[project.scripts]
+shortlist-audit = "shortlist_b2a.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shortlist_b2a*"]
